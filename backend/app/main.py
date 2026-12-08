@@ -1,10 +1,9 @@
 ﻿"""
-CTT Enterprise - Main FastAPI Application
+CTT Enterprise — FastAPI application entry point
 """
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 import logging
@@ -14,125 +13,93 @@ from .config import settings
 from .database import init_db, close_db
 from .routers import auth, devices, recordings, employees, organizations, admin
 
-# Configure logging
 logging.basicConfig(
-    level=logging.INFO if settings.debug else logging.WARNING,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    level=logging.INFO,
+    format="%(asctime)s  %(levelname)-8s  %(name)s — %(message)s",
 )
 logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """
-    Application lifespan manager - runs on startup and shutdown
-    """
-    # Startup
-    logger.info(f"Starting {settings.app_name} v{settings.app_version}")
-    logger.info(f"Environment: {settings.environment}")
-    
-    if settings.environment == "development":
-        logger.info("Initializing database tables...")
+    logger.info("🚀 Starting %s v%s [%s]", settings.app_name, settings.app_version, settings.environment)
+    # Always create tables on startup in dev; in prod use `alembic upgrade head`
+    if settings.environment in ("development", "testing"):
         await init_db()
-    
+        logger.info("✅ Database tables ready")
     yield
-    
-    # Shutdown
-    logger.info("Shutting down...")
+    logger.info("🛑 Shutting down")
     await close_db()
 
 
-# Create FastAPI application
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
-    description="Production-quality call recording and centralized management platform",
-    docs_url="/api/docs" if settings.debug else None,
-    redoc_url="/api/redoc" if settings.debug else None,
-    lifespan=lifespan
+    description=(
+        "CTT Enterprise — Secure enterprise call recording platform. "
+        "Records calls on employee Android phones and makes them available "
+        "to administrators through this API and the React dashboard."
+    ),
+    docs_url="/api/docs",
+    redoc_url="/api/redoc",
+    openapi_url="/api/openapi.json",
+    lifespan=lifespan,
 )
 
-
-# CORS Middleware
+# ── CORS ──────────────────────────────────────────────────────────────────────
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.backend_cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["X-Total-Count", "X-Page-Size"],
+    expose_headers=["X-Total-Count", "X-Process-Time"],
 )
 
 
-# Request timing middleware
+# ── Timing middleware ─────────────────────────────────────────────────────────
 @app.middleware("http")
-async def add_process_time_header(request: Request, call_next):
-    """Add X-Process-Time header to responses"""
-    start_time = time.time()
+async def timing_middleware(request: Request, call_next):
+    start = time.perf_counter()
     response = await call_next(request)
-    process_time = time.time() - start_time
-    response.headers["X-Process-Time"] = str(process_time)
+    response.headers["X-Process-Time"] = f"{(time.perf_counter() - start) * 1000:.1f}ms"
     return response
 
 
-# Global exception handlers
+# ── Error handlers ────────────────────────────────────────────────────────────
 @app.exception_handler(SQLAlchemyError)
-async def database_exception_handler(request: Request, exc: SQLAlchemyError):
-    """Handle database errors"""
-    logger.error(f"Database error: {exc}")
-    return JSONResponse(
-        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-        content={"detail": "Database error occurred"}
-    )
+async def db_error_handler(request: Request, exc: SQLAlchemyError):
+    logger.error("Database error: %s", exc)
+    return JSONResponse(status_code=500, content={"detail": "Database error"})
 
 
 @app.exception_handler(Exception)
-async def general_exception_handler(request: Request, exc: Exception):
-    """Handle unexpected errors"""
-    logger.error(f"Unexpected error: {exc}", exc_info=True)
-    return JSONResponse(
-        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-        content={"detail": "Internal server error"}
-    )
+async def general_error_handler(request: Request, exc: Exception):
+    logger.error("Unhandled error: %s", exc, exc_info=True)
+    return JSONResponse(status_code=500, content={"detail": "Internal server error"})
 
 
-# Health check endpoint
-@app.get("/health", tags=["Health"])
-async def health_check():
-    """Health check endpoint"""
-    return {
-        "status": "healthy",
-        "app": settings.app_name,
-        "version": settings.app_version,
-        "environment": settings.environment
-    }
+# ── Health / root ─────────────────────────────────────────────────────────────
+@app.get("/health", tags=["System"])
+async def health():
+    return {"status": "healthy", "app": settings.app_name, "version": settings.app_version}
 
 
-# Root endpoint
-@app.get("/", tags=["Root"])
+@app.get("/", tags=["System"])
 async def root():
-    """Root endpoint"""
     return {
         "app": settings.app_name,
         "version": settings.app_version,
-        "docs": "/api/docs" if settings.debug else "disabled"
+        "docs": "http://localhost:8000/api/docs",
+        "dashboard": "http://localhost:5173",
     }
 
 
-# Include routers
-app.include_router(auth.router, prefix=f"{settings.api_v1_prefix}/auth", tags=["Authentication"])
-app.include_router(devices.router, prefix=f"{settings.api_v1_prefix}/devices", tags=["Devices"])
-app.include_router(recordings.router, prefix=f"{settings.api_v1_prefix}/recordings", tags=["Recordings"])
-app.include_router(employees.router, prefix=f"{settings.api_v1_prefix}/employees", tags=["Employees"])
-app.include_router(organizations.router, prefix=f"{settings.api_v1_prefix}/organizations", tags=["Organizations"])
-app.include_router(admin.router, prefix=f"{settings.api_v1_prefix}/admin", tags=["Admin"])
-
-
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(
-        "app.main:app",
-        host=settings.backend_host,
-        port=settings.backend_port,
-        reload=settings.debug
-    )
+# ── Routers ───────────────────────────────────────────────────────────────────
+pfx = settings.api_v1_prefix
+app.include_router(auth.router,          prefix=f"{pfx}/auth",          tags=["Auth"])
+app.include_router(devices.router,       prefix=f"{pfx}/devices",       tags=["Devices"])
+app.include_router(recordings.router,    prefix=f"{pfx}/recordings",    tags=["Recordings"])
+app.include_router(employees.router,     prefix=f"{pfx}/employees",     tags=["Employees"])
+app.include_router(organizations.router, prefix=f"{pfx}/organizations", tags=["Organizations"])
+app.include_router(admin.router,         prefix=f"{pfx}/admin",         tags=["Admin"])
