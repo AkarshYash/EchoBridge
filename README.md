@@ -14,7 +14,55 @@
   <img src="https://img.shields.io/badge/Tests-24%20passed-4CAF50?style=for-the-badge"/>
 </p>
 
-> **CTT (Call Transfer Tool)** is a production-quality **enterprise call recording and centralised management platform**. Employee phones record calls automatically; recordings are AES-256 encrypted and uploaded securely to the backend; administrators access, stream, and download everything through the web dashboard — without ever touching the employee's device.
+> **CTT (Call Transfer Tool)** is a production-quality **enterprise call recording and centralised management platform**.
+
+---
+
+## 🚀 Want to Try It?
+
+### ➤ Deploy your own free instance in 2 minutes
+
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new/template?repo=https://github.com/AkarshYash/EchoBridge)
+
+> Click the button → connect GitHub → add env vars from the table below → Deploy  
+> **Total cost: $0** (Railway free tier + Neon free DB + Cloudflare R2 free storage)
+
+| Variable | Where to get it (all free) |
+|---|---|
+| `JWT_SECRET_KEY` | Run: `python -c "import secrets; print(secrets.token_hex(32))"` |
+| `DATABASE_URL` | [neon.tech](https://neon.tech) → new project → copy connection string → change `postgres://` to `postgresql+asyncpg://` |
+| `S3_ENDPOINT` | [cloudflare.com/r2](https://cloudflare.com/r2) → R2 → copy `https://ACCOUNT_ID.r2.cloudflarestorage.com` |
+| `S3_BUCKET` | Create R2 bucket named `ctt-recordings` |
+| `S3_ACCESS_KEY` | R2 → Manage API Tokens → create token |
+| `S3_SECRET_KEY` | Same R2 token page |
+| `ENVIRONMENT` | `production` |
+| `DEBUG` | `false` |
+
+### ➤ Run locally right now (zero config needed)
+
+```bash
+git clone https://github.com/AkarshYash/EchoBridge.git
+cd EchoBridge/backend
+python -m venv venv && venv\Scripts\activate   # Windows
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+
+Then in another terminal:
+```bash
+cd EchoBridge/dashboard
+npm install --legacy-peer-deps
+npm run dev
+```
+
+| URL | What |
+|---|---|
+| http://localhost:5173 | Admin Dashboard |
+| http://localhost:8000/api/docs | Full API docs (Swagger) |
+
+Create your first org at: `POST http://localhost:8000/api/v1/auth/register`
+
+--- Employee phones record calls automatically; recordings are AES-256 encrypted and uploaded securely to the backend; administrators access, stream, and download everything through the web dashboard — without ever touching the employee's device.
 
 ---
 
@@ -44,6 +92,84 @@
 <p align="center">
   <img src="docs/images/api-docs.svg" alt="CTT API Docs" width="100%"/>
 </p>
+
+---
+
+## 🚀 Deploy to Railway (Free — One Click)
+
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new/template?repo=https://github.com/AkarshYash/EchoBridge)
+
+> Railway gives you a free hosted backend in ~2 minutes.  
+> You just need to set **3 environment variables** after deploy.
+
+### After clicking Deploy, set these in Railway → Variables tab:
+
+| Variable | How to get it | Example |
+|---|---|---|
+| `JWT_SECRET_KEY` | Run: `python -c "import secrets; print(secrets.token_hex(32))"` | `47f9831f5576...` |
+| `DATABASE_URL` | [Neon.tech](https://neon.tech) free → copy connection string | `postgresql+asyncpg://user:pass@ep-xxx.neon.tech/ctt` |
+| `S3_ENDPOINT` | [Cloudflare R2](https://cloudflare.com/r2) free → Account ID | `https://ACCOUNT_ID.r2.cloudflarestorage.com` |
+| `S3_BUCKET` | Your R2 bucket name | `ctt-recordings` |
+| `S3_ACCESS_KEY` | R2 → Manage API tokens | `abc123...` |
+| `S3_SECRET_KEY` | R2 → Manage API tokens | `xyz789...` |
+| `ENVIRONMENT` | Set manually | `production` |
+| `DEBUG` | Set manually | `false` |
+
+### Free services used (all have free tiers, no credit card needed for basics):
+
+```
+JWT Key    →  generate locally with Python (free, instant)
+Database   →  Neon.tech PostgreSQL  (3 GB free)
+           →  OR Supabase           (500 MB free)
+           →  OR Railway add Postgres plugin
+Storage    →  Cloudflare R2         (10 GB free, zero egress fees) ← best option
+           →  OR AWS S3             (5 GB free tier)
+Hosting    →  Railway               (free hobby tier)
+Dashboard  →  Vercel                (free, deploy dashboard/ folder)
+```
+
+### Step-by-step (10 minutes total):
+
+**1. Database — Neon (free, no credit card):**
+```
+1. Go to https://neon.tech → Sign up free
+2. Create project "ctt"
+3. Copy the connection string
+4. Replace postgres:// with postgresql+asyncpg://
+5. Paste as DATABASE_URL in Railway
+```
+
+**2. Storage — Cloudflare R2 (10 GB free):**
+```
+1. Go to https://cloudflare.com → Sign up free
+2. R2 Storage → Create bucket "ctt-recordings"
+3. Manage R2 API Tokens → Create token (read+write)
+4. Copy Account ID, Access Key ID, Secret Access Key
+5. Paste into Railway variables
+```
+
+**3. JWT Secret:**
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+# Copy output → paste as JWT_SECRET_KEY in Railway
+```
+
+**4. Set `ENVIRONMENT=production` and `DEBUG=false` in Railway variables**
+
+**5. After deploy, create your first admin:**
+```bash
+curl -X POST https://YOUR-APP.railway.app/api/v1/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "organization_name": "My Company",
+    "organization_slug": "mycompany",
+    "admin_email": "admin@mycompany.com",
+    "admin_password": "SecurePass123!",
+    "admin_full_name": "Admin User"
+  }'
+```
+
+**6. API Docs:** `https://YOUR-APP.railway.app/api/docs`
 
 ---
 
