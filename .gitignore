@@ -1,0 +1,68 @@
+# ─── Python / Backend ─────────────────────────────────────────────────────────
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/**/*.pyo
+backend/.env
+backend/test_ctt.db
+backend/test_out.txt
+backend/test_err.txt
+backend/test_results.txt
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+htmlcov/
+.coverage
+coverage.xml
+
+# ─── Node / Dashboard ─────────────────────────────────────────────────────────
+dashboard/node_modules/
+dashboard/dist/
+dashboard/.env
+dashboard/.env.local
+
+# ─── Environment files ────────────────────────────────────────────────────────
+.env
+.env.local
+.env.production
+# Keep .env.example committed
+
+# ─── Android / Gradle ─────────────────────────────────────────────────────────
+Callvault/.gradle/
+Callvault/build/
+Callvault/app/build/
+Callvault/local.properties
+Callvault/signing/
+*.keystore
+*.jks
+*.apk
+*.aab
+
+# ─── IDE ──────────────────────────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+*.suo
+*.user
+
+# ─── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ─── Docker ───────────────────────────────────────────────────────────────────
+# (docker-compose.yml is intentionally committed)
+
+# ─── Large binary assets ──────────────────────────────────────────────────────
+Callvault/app/src/main/assets/ggml-tiny.bin
