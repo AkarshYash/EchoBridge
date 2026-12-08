@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 540" width="1024" height="540">
+  <defs>
+    <filter id="cs" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#00000018"/>
+    </filter>
+  </defs>
+  <!-- Page background -->
+  <rect width="1024" height="540" fill="#f8fafc"/>
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="168" height="540" fill="#111827"/>
+  <!-- Logo -->
+  <text x="20" y="30" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#14b8a6">CTT</text>
+  <text x="20" y="46" font-family="Arial,sans-serif" font-size="11" fill="#6b7280">Enterprise</text>
+  <!-- Active nav item -->
+  <rect x="8" y="60" width="152" height="36" rx="6" fill="#14b8a620"/>
+  <rect x="20" y="72" width="14" height="14" rx="3" fill="#14b8a6"/>
+  <text x="40" y="83" font-family="Arial,sans-serif" font-size="13" font-weight="600" fill="#14b8a6">Dashboard</text>
+  <!-- Nav items -->
+  <text x="40" y="118" font-family="Arial,sans-serif" font-size="13" fill="#9ca3af">Recordings</text>
+  <text x="40" y="148" font-family="Arial,sans-serif" font-size="13" fill="#9ca3af">Employees</text>
+  <text x="40" y="178" font-family="Arial,sans-serif" font-size="13" fill="#9ca3af">Devices</text>
+  <text x="40" y="208" font-family="Arial,sans-serif" font-size="13" fill="#9ca3af">Audit Logs</text>
+  <text x="40" y="238" font-family="Arial,sans-serif" font-size="13" fill="#9ca3af">Settings</text>
+  <!-- Bottom user -->
+  <text x="20" y="500" font-family="Arial,sans-serif" font-size="13" font-weight="600" fill="white">Demo Admin</text>
+  <text x="20" y="516" font-family="Arial,sans-serif" font-size="11" fill="#6b7280">admin@demo.com</text>
+  <text x="20" y="534" font-family="Arial,sans-serif" font-size="12" fill="#6b7280">↪ Logout</text>
+  <!-- Main content -->
+  <text x="196" y="38" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#111827">Dashboard</text>
+  <text x="196" y="58" font-family="Arial,sans-serif" font-size="13" fill="#6b7280">Organisation overview</text>
+  <!-- Stat cards row -->
+  <!-- Card 1 Employees -->
+  <rect x="196" y="76" width="184" height="80" rx="10" fill="white" filter="url(#cs)" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="212" y="92" width="36" height="36" rx="8" fill="#eff6ff"/>
+  <text x="232" y="115" font-family="Arial,sans-serif" font-size="18" fill="#3b82f6" text-anchor="middle">👤</text>
+  <text x="258" y="102" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#6b7280" letter-spacing="1">EMPLOYEES</text>
+  <text x="258" y="128" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#111827">1</text>
+  <!-- Card 2 Devices -->
+  <rect x="392" y="76" width="184" height="80" rx="10" fill="white" filter="url(#cs)" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="408" y="92" width="36" height="36" rx="8" fill="#f0fdf4"/>
+  <text x="426" y="115" font-family="Arial,sans-serif" font-size="18" fill="#22c55e" text-anchor="middle">📱</text>
+  <text x="454" y="102" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#6b7280" letter-spacing="1">ACTIVE DEVICES</text>
+  <text x="454" y="128" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#111827">2</text>
+  <!-- Card 3 Recordings -->
+  <rect x="588" y="76" width="184" height="80" rx="10" fill="white" filter="url(#cs)" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="604" y="92" width="36" height="36" rx="8" fill="#f0fdfa"/>
+  <text x="622" y="115" font-family="Arial,sans-serif" font-size="18" fill="#14b8a6" text-anchor="middle">🎙</text>
+  <text x="650" y="102" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#6b7280" letter-spacing="1">RECORDINGS</text>
+  <text x="650" y="128" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#111827">0</text>
+  <!-- Card 4 Pending -->
+  <rect x="784" y="76" width="216" height="80" rx="10" fill="white" filter="url(#cs)" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="800" y="92" width="36" height="36" rx="8" fill="#fefce8"/>
+  <text x="818" y="115" font-family="Arial,sans-serif" font-size="18" fill="#eab308" text-anchor="middle">⬆</text>
+  <text x="846" y="102" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#6b7280" letter-spacing="1">PENDING UPLOADS</text>
+  <text x="846" y="128" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#111827">0</text>
+  <!-- Storage card -->
+  <rect x="196" y="176" width="376" height="90" rx="10" fill="white" filter="url(#cs)" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="216" y="202" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#374151">Storage Usage</text>
+  <rect x="216" y="216" width="336" height="8" rx="4" fill="#f1f5f9"/>
+  <rect x="216" y="216" width="4" height="8" rx="4" fill="#14b8a6"/>
+  <text x="216" y="244" font-family="Arial,sans-serif" font-size="12" fill="#6b7280">0.00 GB used</text>
+  <text x="540" y="244" font-family="Arial,sans-serif" font-size="12" fill="#6b7280" text-anchor="end">0%</text>
+  <!-- Upload status card -->
+  <rect x="588" y="176" width="412" height="90" rx="10" fill="white" filter="url(#cs)" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="608" y="202" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#374151">Upload Status</text>
+  <text x="608" y="232" font-family="Arial,sans-serif" font-size="14" fill="#16a34a">✓ All recordings uploaded</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 540" width="1024" height="540">
+  <!-- Dark background -->
+  <rect width="1024" height="540" fill="#0f172a"/>
+  <!-- Card -->
+  <rect x="287" y="60" width="450" height="420" rx="18" ry="18" fill="white" filter="url(#shadow)"/>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="20" flood-color="#00000040"/>
+    </filter>
+  </defs>
+  <!-- CTT Title -->
+  <text x="512" y="148" font-family="Arial,sans-serif" font-size="36" font-weight="bold" fill="#14b8a6" text-anchor="middle">CTT</text>
+  <text x="512" y="178" font-family="Arial,sans-serif" font-size="16" fill="#6b7280" text-anchor="middle">Enterprise Admin Dashboard</text>
+  <!-- Email label -->
+  <text x="340" y="228" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#374151">Email</text>
+  <!-- Email input -->
+  <rect x="340" y="236" width="344" height="44" rx="8" ry="8" fill="white" stroke="#14b8a6" stroke-width="2"/>
+  <text x="356" y="263" font-family="Arial,sans-serif" font-size="14" fill="#9ca3af">admin@company.com</text>
+  <!-- Password label -->
+  <text x="340" y="308" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#374151">Password</text>
+  <!-- Password input -->
+  <rect x="340" y="316" width="344" height="44" rx="8" ry="8" fill="white" stroke="#e5e7eb" stroke-width="2"/>
+  <text x="356" y="343" font-family="Arial,sans-serif" font-size="18" fill="#9ca3af">••••••••</text>
+  <!-- Sign in button -->
+  <rect x="340" y="384" width="344" height="48" rx="8" ry="8" fill="#14b8a6"/>
+  <text x="512" y="413" font-family="Arial,sans-serif" font-size="16" font-weight="600" fill="white" text-anchor="middle">Sign in</text>
+</svg>

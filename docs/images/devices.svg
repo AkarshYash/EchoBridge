@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 540" width="1024" height="540">
+  <defs>
+    <filter id="cs" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#00000018"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="540" fill="#f8fafc"/>
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="168" height="540" fill="#111827"/>
+  <text x="20" y="30" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#14b8a6">CTT</text>
+  <text x="20" y="46" font-family="Arial,sans-serif" font-size="11" fill="#6b7280">Enterprise</text>
+  <text x="40" y="88" font-family="Arial,sans-serif" font-size="13" fill="#9ca3af">Dashboard</text>
+  <text x="40" y="118" font-family="Arial,sans-serif" font-size="13" fill="#9ca3af">Recordings</text>
+  <text x="40" y="148" font-family="Arial,sans-serif" font-size="13" fill="#9ca3af">Employees</text>
+  <rect x="8" y="158" width="152" height="36" rx="6" fill="#14b8a620"/>
+  <text x="40" y="181" font-family="Arial,sans-serif" font-size="13" font-weight="600" fill="#14b8a6">Devices</text>
+  <text x="40" y="208" font-family="Arial,sans-serif" font-size="13" fill="#9ca3af">Audit Logs</text>
+  <text x="40" y="238" font-family="Arial,sans-serif" font-size="13" fill="#9ca3af">Settings</text>
+  <text x="20" y="500" font-family="Arial,sans-serif" font-size="13" font-weight="600" fill="white">Demo Admin</text>
+  <text x="20" y="516" font-family="Arial,sans-serif" font-size="11" fill="#6b7280">admin@demo.com</text>
+  <!-- Main -->
+  <text x="196" y="38" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#111827">Devices</text>
+  <!-- Register panel -->
+  <rect x="196" y="52" width="800" height="110" rx="10" fill="white" filter="url(#cs)" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="216" y="78" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#374151">Register New Device</text>
+  <rect x="216" y="90" width="200" height="34" rx="8" fill="#f8fafc" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="228" y="111" font-family="Arial,sans-serif" font-size="12" fill="#9ca3af">Select employee…</text>
+  <rect x="426" y="90" width="280" height="34" rx="8" fill="#f8fafc" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="438" y="111" font-family="Arial,sans-serif" font-size="12" fill="#9ca3af">Device name (e.g. Samsung S24)</text>
+  <rect x="716" y="90" width="162" height="34" rx="8" fill="#14b8a6"/>
+  <text x="797" y="111" font-family="Arial,sans-serif" font-size="13" font-weight="600" fill="white" text-anchor="middle">Generate Code</text>
+  <!-- Device table -->
+  <rect x="196" y="176" width="800" height="320" rx="10" fill="white" filter="url(#cs)" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="196" y="176" width="800" height="40" rx="10" fill="#f8fafc"/>
+  <line x1="196" y1="216" x2="996" y2="216" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="212" y="200" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7280" letter-spacing="1">DEVICE</text>
+  <text x="352" y="200" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7280" letter-spacing="1">EMPLOYEE</text>
+  <text x="492" y="200" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7280" letter-spacing="1">MODEL</text>
+  <text x="602" y="200" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7280" letter-spacing="1">ANDROID</text>
+  <text x="692" y="200" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7280" letter-spacing="1">STATUS</text>
+  <text x="782" y="200" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7280" letter-spacing="1">LAST SEEN</text>
+  <text x="902" y="200" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#6b7280" letter-spacing="1">ACTIONS</text>
+  <!-- Row 1 -->
+  <text x="212" y="244" font-family="Arial,sans-serif" font-size="13" font-weight="600" fill="#111827">Samsung Galaxy S24</text>
+  <text x="352" y="244" font-family="Arial,sans-serif" font-size="13" fill="#374151">Alice Smith</text>
+  <text x="492" y="244" font-family="Arial,sans-serif" font-size="13" fill="#374151">SM-S921B</text>
+  <text x="602" y="244" font-family="Arial,sans-serif" font-size="13" fill="#374151">14</text>
+  <rect x="692" y="230" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="720" y="244" font-family="Arial,sans-serif" font-size="11" font-weight="600" fill="#16a34a" text-anchor="middle">Active</text>
+  <text x="782" y="244" font-family="Arial,sans-serif" font-size="12" fill="#6b7280">09 Dec 10:22</text>
+  <text x="902" y="244" font-family="Arial,sans-serif" font-size="18" fill="#ef4444">🗑</text>
+  <line x1="196" y1="258" x2="996" y2="258" stroke="#f1f5f9" stroke-width="1"/>
+  <!-- Row 2 -->
+  <text x="212" y="284" font-family="Arial,sans-serif" font-size="13" font-weight="600" fill="#111827">Test Phone</text>
+  <text x="352" y="284" font-family="Arial,sans-serif" font-size="13" fill="#374151">Alice Smith</text>
+  <text x="492" y="284" font-family="Arial,sans-serif" font-size="13" fill="#9ca3af">—</text>
+  <text x="602" y="284" font-family="Arial,sans-serif" font-size="13" fill="#9ca3af">—</text>
+  <rect x="692" y="270" width="56" height="22" rx="11" fill="#dcfce7"/>
+  <text x="720" y="284" font-family="Arial,sans-serif" font-size="11" font-weight="600" fill="#16a34a" text-anchor="middle">Active</text>
+  <text x="782" y="284" font-family="Arial,sans-serif" font-size="12" fill="#6b7280">09 Dec 09:11</text>
+  <text x="902" y="284" font-family="Arial,sans-serif" font-size="18" fill="#ef4444">🗑</text>
+</svg>
